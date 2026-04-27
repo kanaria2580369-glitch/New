@@ -1,0 +1,40 @@
+// CharCounter.xcconfig
+// Build settings shared by the CharCounter Xcode target. Drop this next to a
+// copy of the SDK's "BasicPanel" .xcodeproj after retargeting it to the
+// CharCounter sources.
+//
+// SDK_ROOT is the absolute path to the InDesign SDK install (the directory
+// that contains "build", "source", and "external"). Override on the command
+// line: `xcodebuild -project CharCounter.xcodeproj SDK_ROOT=/path/to/sdk`.
+
+SDK_ROOT                 = $(SRCROOT)/../../..
+PRODUCT_NAME             = CharCounter
+WRAPPER_EXTENSION        = InDesignPlugin
+
+ARCHS                    = arm64 x86_64
+ONLY_ACTIVE_ARCH         = NO
+MACOSX_DEPLOYMENT_TARGET = 10.15
+
+GCC_C_LANGUAGE_STANDARD  = gnu11
+CLANG_CXX_LANGUAGE_STANDARD = gnu++17
+CLANG_CXX_LIBRARY        = libc++
+CLANG_ENABLE_OBJC_ARC    = NO
+
+GCC_PREFIX_HEADER        = $(SDK_ROOT)/source/precomp/SDK/VCPlugInHeaders.h
+GCC_PRECOMPILE_PREFIX_HEADER = YES
+
+HEADER_SEARCH_PATHS = (
+    "$(SRCROOT)/../../source",
+    "$(SRCROOT)/../../resource",
+    "$(SDK_ROOT)/source/public/includes",
+    "$(SDK_ROOT)/source/public/interfaces/**",
+    "$(SDK_ROOT)/source/sdksamples/common",
+    "$(SDK_ROOT)/source/precomp/common",
+    "$(SDK_ROOT)/source/precomp/SDK",
+    "$(SDK_ROOT)/external/sdk/odfrc",
+)
+
+GCC_PREPROCESSOR_DEFINITIONS = MACINTOSH=1 INDESIGN=1 PUBLIC_BUILD=1
+
+INSTALL_PATH = /Applications/Adobe InDesign 2024/Plug-Ins
+SKIP_INSTALL = NO

@@ -1,0 +1,126 @@
+// CharCounterPanel.fr
+// Panel (palette) layout for the CharCounter plug-in.
+
+#include "CharCounterID.h"
+#include "PanelList.fh"
+#include "WidgetDefs.fh"
+#include "BuiltInPanelTypes.h"
+
+#ifdef __ODFRC__
+
+// 1) Register the panel with the InDesign palette manager.
+resource PanelList (kSDKDefPanelListResourceID)
+{
+    {
+        kCharCounterPluginID,
+        kViewMenuInternalActionAreaName,        // appears under Window menu
+        kCharCounterPanelTitleKey,
+        kCharCounterPanelWidgetID,              // ResourceID of the panel
+        kCharCounterPluginID,                   // ResourceFile owner
+        kCharCounterShowPanelActionID,          // toggles visibility
+        kFloatingPanel,
+        kIsResizable,
+        kCharCounterPanelTitleKey,              // alternate name
+        kCharCounterCompanyKey,                 // category
+    }
+};
+
+// 2) The panel widget tree.
+resource PaletteRef (kCharCounterPanelWidgetID)
+{
+    __FILE__, __LINE__,
+    kCharCounterPanelWidgetID,                  // WidgetID
+    kPMRsrcID_None,                             // ResID
+    kBindNone,                                  // frame binding
+    Frame(0, 0, 240, 130),                      // initial bounds
+    kTrue, kTrue,                               // visible, enabled
+    kCharCounterPanelTitleKey,                  // title
+    {
+        // Scope dropdown ----------------------------------------------------
+        StaticTextWidget
+        {
+            kInvalidWidgetID,
+            kSysStaticTextPMRsrcID,
+            kBindNone,
+            Frame(8, 8, 80, 24),
+            kTrue, kTrue,
+            kAlignLeft, kEllipsizeEnd, kFalse,
+            kCharCounterScopeStorySelKey,
+        },
+
+        DropDownListWidget
+        {
+            kCharCounterScopeMenuWidgetID,
+            kSysDropDownListPMRsrcID,
+            kBindNone,
+            Frame(88, 6, 232, 26),
+            kTrue, kTrue,
+            kAlignLeft,
+            {
+                kCharCounterScopeStorySelKey,
+                kCharCounterScopeStoryKey,
+                kCharCounterScopeDocumentKey,
+            },
+            kCharCounterScopeStorySelected,     // initial selection
+        },
+
+        // Include whitespace toggle ----------------------------------------
+        CheckBoxWidget
+        {
+            kCharCounterIncludeWSWidgetID,
+            kSysCheckBoxPMRsrcID,
+            kBindNone,
+            Frame(8, 36, 232, 54),
+            kTrue, kTrue,
+            kCharCounterIncludeWSKey,
+            kAlignLeft,
+            kTrue,                              // initially checked
+        },
+
+        // Characters row ---------------------------------------------------
+        StaticTextWidget
+        {
+            kCharCounterCountLabelWidgetID,
+            kSysStaticTextPMRsrcID,
+            kBindNone,
+            Frame(8, 64, 120, 82),
+            kTrue, kTrue,
+            kAlignLeft, kEllipsizeEnd, kFalse,
+            kCharCounterCharsLabelKey,
+        },
+        StaticTextWidget
+        {
+            kCharCounterCountValueWidgetID,
+            kSysStaticTextPMRsrcID,
+            kBindNone,
+            Frame(128, 64, 232, 82),
+            kTrue, kTrue,
+            kAlignRight, kEllipsizeEnd, kFalse,
+            "0",
+        },
+
+        // Words row --------------------------------------------------------
+        StaticTextWidget
+        {
+            kCharCounterWordsLabelWidgetID,
+            kSysStaticTextPMRsrcID,
+            kBindNone,
+            Frame(8, 92, 120, 110),
+            kTrue, kTrue,
+            kAlignLeft, kEllipsizeEnd, kFalse,
+            kCharCounterWordsLabelKey,
+        },
+        StaticTextWidget
+        {
+            kCharCounterWordsValueWidgetID,
+            kSysStaticTextPMRsrcID,
+            kBindNone,
+            Frame(128, 92, 232, 110),
+            kTrue, kTrue,
+            kAlignRight, kEllipsizeEnd, kFalse,
+            "0",
+        },
+    }
+};
+
+#endif // __ODFRC__

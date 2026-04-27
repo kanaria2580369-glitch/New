@@ -1,0 +1,40 @@
+// CharCounterStrings.fr
+// English (en_US) string table for the CharCounter plug-in.
+
+#include "CharCounterID.h"
+
+#ifdef __ODFRC__
+
+resource StringTable (kSDKDefStringsResourceID + index_enUS)
+{
+    k_enUS,
+    kEuropeanMacToWinEncodingConverter,
+    {
+        // Plug-in metadata ------------------------------------------------
+        kCharCounterCompanyKey,        kCharCounterCompanyValue,
+
+        // Panel + menu ----------------------------------------------------
+        kCharCounterPanelTitleKey,     "Character Counter",
+        kCharCounterShowPanelKey,      "Character Counter",
+        kCharCounterAboutMenuItemKey,  "About Character Counter...",
+
+        // Labels ----------------------------------------------------------
+        kCharCounterCharsLabelKey,     "Characters:",
+        kCharCounterWordsLabelKey,     "Words:",
+        kCharCounterScopeStorySelKey,  "Selection",
+        kCharCounterScopeStoryKey,     "Active story",
+        kCharCounterScopeDocumentKey,  "Whole document",
+        kCharCounterIncludeWSKey,      "Include whitespace",
+    }
+};
+
+resource StringTable (kSDKDefStringsNoTransResourceID + index_enUS)
+{
+    k_enUS,
+    kEuropeanMacToWinEncodingConverter,
+    {
+        kCharCounterTargetMenuPath,    "Window:&Character Counter",
+    }
+};
+
+#endif // __ODFRC__

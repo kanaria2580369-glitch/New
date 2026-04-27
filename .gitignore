@@ -1,0 +1,20 @@
+# Build output
+CharCounter/build/mac/build/
+CharCounter/build/mac/CharCounter.xcodeproj/xcuserdata/
+CharCounter/build/win/Debug/
+CharCounter/build/win/Release/
+CharCounter/build/win/x64/
+CharCounter/build/win/*.user
+CharCounter/build/win/*.tlog
+
+# Final artefacts (built locally per-developer)
+*.InDesignPlugin
+*.apln
+*.framework
+*.dSYM
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp

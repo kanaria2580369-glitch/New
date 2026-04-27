@@ -1,0 +1,149 @@
+// CharCounter.fr
+// Master resource file for the CharCounter plug-in. ODFRC compiles this with
+// the SDK headers on the include path.
+
+#include "VCPluginVersion.h"
+#include "SDKDef.h"
+
+#include "CharCounterID.h"
+#include "CharCounterPluginVersion.h"
+
+// LocaleIndex
+#include "LocaleIndex.h"
+
+// Forward to the panel UI / dialog / strings .fr files via #include below.
+
+#ifdef __ODFRC__
+
+resource PluginVersion (kSDKDefPluginVersionRsrcID)
+{
+    kTargetVersion,
+    kCharCounterPluginID,
+    kSDKDefPlugInMajorVersionNumber,
+    kSDKDefPlugInMinorVersionNumber,
+    kCharCounterCurrentMajorFormat,
+    kCharCounterCurrentMinorFormat,
+    kCharCounterLastMajorFormat,
+    kCharCounterLastMinorFormat,
+    { kInDesignProductID, kInCopyProductID },
+    kCharCounterPluginName,
+    kCharCounterAuthor,
+    kCharCounterCompanyValue,
+    kSDKDefPluginVersionString,
+    kCharCounterCopyright,
+    kSDKDefPluginEmailString,
+    kSDKDefPluginURLString,
+    kSDKDefIsNotBeta,
+    kSDKDefIsNotPrerelease,
+    kSDKDefDoesNotRequireMM,
+    {}
+};
+
+// Boss-class manifest -------------------------------------------------------
+
+resource ClassDescriptionTable (kSDKDefClassDescriptionTableID)
+{
+    {
+        // Panel widget boss: combines the panel-control boss with our
+        // panel observer + count utility.
+        Class
+        {
+            kCharCounterPanelWidgetBoss,
+            kPalettePanelWidgetBoss,
+            {
+                IID_IOBSERVER,           kCharCounterPanelObserverImpl,
+                IID_ICHARCOUNTER_COUNT_UTILS, kCharCounterCountUtilsImpl,
+            }
+        },
+
+        // Action component boss (menu commands).
+        Class
+        {
+            kCharCounterActionComponentBoss,
+            kInvalidClass,
+            {
+                IID_IACTIONCOMPONENT, kCharCounterActionComponentImpl,
+            }
+        },
+
+        // Document responder.
+        Class
+        {
+            kCharCounterDocResponderBoss,
+            kInvalidClass,
+            {
+                IID_IRESPONDER,         kCharCounterDocResponderImpl,
+                IID_IK2SERVICEPROVIDER, kCharCounterDocResponderRegisterImpl,
+            }
+        },
+
+        // Singleton text observer that re-attaches per document.
+        Class
+        {
+            kCharCounterTextObserverBoss,
+            kInvalidClass,
+            {
+                IID_IOBSERVER, kCharCounterTextObserverImpl,
+            }
+        },
+    }
+};
+
+// Service-provider registration --------------------------------------------
+
+resource ServiceProviderTable (kSDKDefServiceProviderTableID)
+{
+    {
+        Service
+        {
+            kResponderService,
+            kCharCounterDocResponderBoss,
+        },
+    }
+};
+
+// Action / menu registration ------------------------------------------------
+
+resource ActionDef (kSDKDefActionResourceID)
+{
+    {
+        kCharCounterActionComponentBoss,
+        {
+            // Window > CharCounter
+            kCharCounterShowPanelActionID,
+            kCharCounterShowPanelKey,
+            kCharCounterShowPanelKey,
+            kPaletteWindowsActionArea,
+            kNormalAction,
+            kDisableIfNoActiveDoc,
+            0, 0,
+            kOtherActionArea,
+        },
+        {
+            // Help > About CharCounter
+            kCharCounterAboutActionID,
+            kCharCounterAboutMenuItemKey,
+            kCharCounterAboutMenuItemKey,
+            kAboutPlugInsActionArea,
+            kAlwaysEnabledAction,
+            kCustomEnabling,
+            0, 0,
+            kOtherActionArea,
+        },
+    }
+};
+
+resource LocaleIndex (kSDKDefStringsNoTransResourceID)
+{
+    kStringTableRsrcType,
+    {
+        kWildFS, k_Wild,    kSDKDefStringsNoTransResourceID + index_enUS
+    }
+};
+
+// Pull in the rest of the resources -----------------------------------------
+
+#include "CharCounterPanel.fr"
+#include "CharCounterStrings.fr"
+
+#endif // __ODFRC__
